@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             xmlns:models="clr-namespace:ClinicApp.Models"
+             x:Class="ClinicApp.Pages.DoctorsPage"
+             Title="Bác sĩ">
+    <ContentPage.BindingContext>
+        <viewmodels:DoctorListViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="12" Spacing="8">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Entry Grid.Column="0" Placeholder="Tên/SDT" Text="{Binding Keyword}" />
+            <Entry Grid.Column="1" Placeholder="Địa chỉ" Text="{Binding Address}" />
+            <Entry Grid.Column="2" Placeholder="Trạng thái" Text="{Binding Status}" />
+        </Grid>
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+            <Entry Grid.Column="0" Placeholder="Học hàm" Text="{Binding AcademicRank}" />
+            <Entry Grid.Column="1" Placeholder="Số điện thoại" Text="{Binding Phone}" />
+        </Grid>
+        <Button Text="Lọc" Command="{Binding LoadCommand}" />
+        <CollectionView ItemsSource="{Binding Doctors}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Doctor">
+                    <Frame Padding="12" BorderColor="#ccc" CornerRadius="8" Margin="0,4">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                            <Label Text="{Binding Phone}" />
+                            <Label Text="{Binding Address}" />
+                            <Label Text="{Binding AcademicRank}" />
+                            <Label Text="{Binding Status}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Lưu" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:DoctorListViewModel}}, Path=SaveCommand}" CommandParameter="{Binding}" />
+                                <Button Text="Xóa" BackgroundColor="#b00020" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:DoctorListViewModel}}, Path=DeleteCommand}" CommandParameter="{Binding}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

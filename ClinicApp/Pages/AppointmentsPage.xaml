@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             xmlns:models="clr-namespace:ClinicApp.Models"
+             x:Class="ClinicApp.Pages.AppointmentsPage"
+             Title="Lịch khám">
+    <ContentPage.BindingContext>
+        <viewmodels:AppointmentListViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="12" Spacing="8">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <Entry Grid.Column="0" Placeholder="Tên bệnh nhân/Bác sĩ" Text="{Binding Keyword}" />
+            <Entry Grid.Column="1" Placeholder="Số điện thoại" Text="{Binding Phone}" />
+            <Entry Grid.Column="2" Placeholder="Địa chỉ" Text="{Binding Address}" />
+        </Grid>
+        <DatePicker Date="{Binding Date}" />
+        <Button Text="Lọc" Command="{Binding LoadCommand}" />
+        <CollectionView ItemsSource="{Binding Appointments}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Appointment">
+                    <Frame Padding="12" BorderColor="#ccc" CornerRadius="8" Margin="0,4">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding PatientName}" FontAttributes="Bold" />
+                            <Label Text="Bác sĩ: {Binding DoctorName}" />
+                            <Label Text="Ngày: {Binding Date}" />
+                            <Label Text="Địa điểm: {Binding Location}" />
+                            <Label Text="Trạng thái: {Binding Status}" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Lưu" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:AppointmentListViewModel}}, Path=SaveCommand}" CommandParameter="{Binding}" />
+                                <Button Text="Hủy" BackgroundColor="#b00020" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:AppointmentListViewModel}}, Path=DeleteCommand}" CommandParameter="{Binding}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

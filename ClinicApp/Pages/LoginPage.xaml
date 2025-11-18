@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             x:Class="ClinicApp.Pages.LoginPage"
+             Title="Đăng nhập">
+    <ContentPage.BindingContext>
+        <viewmodels:LoginViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="Tên đăng nhập" />
+            <Entry Text="{Binding Username}" Placeholder="Tên đăng nhập" />
+
+            <Label Text="Mật khẩu" />
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Entry x:Name="PasswordEntry" Grid.Column="0" Text="{Binding Password}" IsPassword="True" Placeholder="Mật khẩu" />
+                <CheckBox x:Name="ShowPasswordCheckBox" Grid.Column="1" VerticalOptions="Center" CheckedChanged="OnShowPasswordChanged" />
+            </Grid>
+            <Label Text="Hiển thị mật khẩu" FontSize="12" />
+
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding RememberPassword}" />
+                <Label Text="Lưu mật khẩu" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button Text="Đăng nhập" Command="{Binding LoginCommand}" />
+            <Button Text="Đăng xuất" Command="{Binding LogoutCommand}" BackgroundColor="#666" />
+            <Label Text="{Binding Message}" TextColor="Red" />
+            <Button Text="Chưa có tài khoản? Đăng ký" Clicked="OnRegisterClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

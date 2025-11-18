@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             x:Class="ClinicApp.Pages.RegisterPage"
+             Title="Đăng ký">
+    <ContentPage.BindingContext>
+        <viewmodels:RegisterViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Entry Placeholder="Họ tên" Text="{Binding FullName}" />
+            <Entry Placeholder="Số điện thoại" Text="{Binding Phone}" Keyboard="Telephone" />
+            <Entry Placeholder="Địa chỉ" Text="{Binding Address}" />
+            <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+            <Entry Placeholder="Tên đăng nhập" Text="{Binding Username}" />
+            <Entry Placeholder="Mật khẩu" IsPassword="True" Text="{Binding Password}" />
+            <Entry Placeholder="Xác nhận mật khẩu" IsPassword="True" Text="{Binding ConfirmPassword}" />
+            <Button Text="Đăng ký" Command="{Binding RegisterCommand}" />
+            <Label Text="{Binding Message}" TextColor="Red" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

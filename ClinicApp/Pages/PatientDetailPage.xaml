@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             x:Class="ClinicApp.Pages.PatientDetailPage"
+             Title="Thông tin bệnh nhân">
+    <ContentPage.BindingContext>
+        <viewmodels:PatientDetailViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="24" Spacing="12">
+        <Entry Placeholder="Họ tên" Text="{Binding Patient.FullName}" />
+        <Entry Placeholder="Mật khẩu" Text="{Binding Patient.Password}" IsPassword="True" />
+        <Entry Placeholder="Số điện thoại" Text="{Binding Patient.Phone}" />
+        <Entry Placeholder="Địa chỉ" Text="{Binding Patient.Address}" />
+        <Entry Placeholder="Email" Text="{Binding Patient.Email}" />
+        <Button Text="Lưu" Command="{Binding SaveCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

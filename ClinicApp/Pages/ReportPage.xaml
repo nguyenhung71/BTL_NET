@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ClinicApp.ViewModels"
+             x:Class="ClinicApp.Pages.ReportPage"
+             Title="Báo cáo">
+    <ContentPage.BindingContext>
+        <viewmodels:ReportViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="24" Spacing="12">
+        <Label Text="Thống kê" FontAttributes="Bold" FontSize="20" />
+        <Label Text="Số bác sĩ:" />
+        <Label Text="{Binding DoctorCount}" FontSize="24" />
+        <Label Text="Số bệnh nhân:" />
+        <Label Text="{Binding PatientCount}" FontSize="24" />
+        <Label Text="Thu nhập ước tính:" />
+        <Label Text="{Binding Revenue, StringFormat='{}{0:N0} đ'}" FontSize="24" />
+        <Button Text="Làm mới" Command="{Binding LoadCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
